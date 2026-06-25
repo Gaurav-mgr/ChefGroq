@@ -1,11 +1,20 @@
+import "../index.css"
+import { useState } from "react"
+
 export default function IngredientsList(props) {
     const ingredientsListItems = props.ingredients.map(ingredient => (
         <li key={ingredient}>{ingredient}</li>
     ))
+
+    function resetIngredients() {
+        props.setIngredients([])
+    }
+
     return (
         <section className="recipeGenerator">
             <h2>Ingredients on hand:</h2>
             <ul className="ingredients-list" aria-live="polite">{ingredientsListItems}</ul>
+            <button className="resetIngred" onClick={resetIngredients}>Reset Ingredients</button>
             {props.ingredients.length > 3 && <div ref={props.ref} className="get-recipe-container">
                 <div>
                     <h3>Ready for a recipe?</h3>

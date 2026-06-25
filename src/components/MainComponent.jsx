@@ -2,11 +2,11 @@ import React from "react"
 import IngredientsList from "./IngredientsList"
 import ClaudeRecipe from "./GroqRecipe"
 import { getRecipeFromMistral } from "../ai"
-import  "../index.css"
+import "../index.css"
 import Loading from './Preloader/Loading'
 
 export default function Main() {
-    
+
     //preloader
 
 
@@ -15,9 +15,9 @@ export default function Main() {
     console.log(recipe)
     const recipeSection = React.useRef(null)
 
-    React.useEffect(()=>{
-        if(recipe != "" && recipeSection.current != null){
-            recipeSection.current.scrollIntoView({behavior: "smooth"})
+    React.useEffect(() => {
+        if (recipe != "" && recipeSection.current != null) {
+            recipeSection.current.scrollIntoView({ behavior: "smooth" })
         }
     }, [recipe])
 
@@ -34,28 +34,37 @@ export default function Main() {
 
     return (
         <>
-        <Loading />
-        <main>
-            <form action={addIngredient} className="add-ingredient-form">
-                <input
-                    type="text"
-                    placeholder="e.g. oregano"
-                    aria-label="Add ingredient"
-                    name="ingredient"
-                />
-                <button>Add ingredient</button>
-            </form>
+            <Loading />
+            <main>
 
-            {ingredients.length > 0 &&
-                <IngredientsList
-                    ref = {recipeSection}
-                    ingredients={ingredients}
-                    getRecipe={getRecipe}
-                />
-            }
 
-            {recipe && <ClaudeRecipe recipe={recipe} />}
-        </main>
+                <form action={addIngredient} className="add-ingredient-form">
+                    <input
+                        type="text"
+                        placeholder="e.g. oregano"
+                        aria-label="Add ingredient"
+                        name="ingredient"
+                    />
+                    <button>Add ingredient</button>
+                </form>
+
+                {ingredients.length > 0 ?
+                    <IngredientsList
+                        ref={recipeSection}
+                        ingredients={ingredients}
+                        getRecipe={getRecipe}
+                        setIngredients={setIngredients}
+                    />
+                    :
+                    <section className="IngredientList">
+                        <h3 className="instruction">
+                            Note: Add at least 4 ingredients to get a recipe from Chef Groq.
+                        </h3>
+                    </section>
+                }
+
+                {recipe && <ClaudeRecipe recipe={recipe} />}
+            </main>
         </>
     )
 }
