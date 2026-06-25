@@ -4,6 +4,7 @@ import ClaudeRecipe from "./GroqRecipe"
 import { getRecipeFromMistral } from "../ai"
 import "../index.css"
 import Loading from './Preloader/Loading'
+import Pan from "../assets/ChefGroq/items.png"
 
 export default function Main() {
 
@@ -54,12 +55,14 @@ export default function Main() {
                         ingredients={ingredients}
                         getRecipe={getRecipe}
                         setIngredients={setIngredients}
+                        setRecipe={setRecipe}
                     />
                     :
                     <section className="IngredientList">
                         <h3 className="instruction">
                             Note: Add at least 4 ingredients to get a recipe from Chef Groq.
                         </h3>
+                        <img src={Pan} alt="pan" />
                     </section>
                 }
 

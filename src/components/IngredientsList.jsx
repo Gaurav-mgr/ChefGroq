@@ -7,7 +7,8 @@ export default function IngredientsList(props) {
     ))
 
     function resetIngredients() {
-        props.setIngredients([])
+        props.setIngredients([]);
+        props.setRecipe("")
     }
 
     return (

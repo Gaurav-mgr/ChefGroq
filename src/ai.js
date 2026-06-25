@@ -18,7 +18,7 @@ export async function getRecipeFromMistral(ingredientsArr) {
                 },
                 {
                     role: "user",
-                    content: `I have these ingredients: ${ingredientsString}. Please suggest a recipe in either English or Nepali language as per I used! p.s. Please don't get confused in Nepali language and Hindi language, as I want in Nepali language when I ask in Nepali language.`
+                    content: `I have these ingredients: ${ingredientsString}. Please suggest a recipe in either English or Nepali language as in the language I provided the ingredients in! p.s. Please don't get confused in Nepali language and Hindi language, as I want in Nepali language when I ask in Nepali language.`
                 }
             ],
             max_tokens: 1024,
